@@ -1,9 +1,12 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrambleTextPlugin } from "gsap/all";
+
 import { useLenis } from "lenis/react";
 
 gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
@@ -31,8 +34,9 @@ interface ParallaxImageProps {
     prevText: () => void;
 }
 
+//for deploy
 const isProd = process.env.NODE_ENV === "production";
-const prefix = isProd ? "/usefull-things-439-text" : "";
+const prefix = isProd ? "/usefull-things-439-text" : ""; // your project name
 
 const ParallaxImage: React.FC<ParallaxImageProps> = ({
     src,
@@ -41,6 +45,7 @@ const ParallaxImage: React.FC<ParallaxImageProps> = ({
     prevText,
 }) => {
     const containerRef = useRef<HTMLDivElement | null>(null);
+
     const [offset, setOffset] = useState(0);
 
     useEffect(() => {
@@ -75,25 +80,21 @@ const ParallaxImage: React.FC<ParallaxImageProps> = ({
     return (
         <div
             ref={containerRef}
-            className="
-                relative
-                h-screen
-                w-full
-                overflow-hidden
-                bg-[#11100e]
-            "
+            className="relative w-full h-screen overflow-hidden bg-[#11100e]"
         >
-            <img
+            <Image
                 src={prefix + src}
                 alt=""
+                fill
+                sizes="100vw"
                 className="
-                    absolute inset-0
-                    size-full
-                    object-cover
-                    scale-[1.2]
+                    absolute inset-0 size-full
+                    object-cover scale-[1.2]
+
                     brightness-[0.65]
                     contrast-[1.1]
                     saturate-[0.65]
+
                     md:scale-[1.45]
                     md:contrast-[1.15]
                 "
@@ -102,26 +103,20 @@ const ParallaxImage: React.FC<ParallaxImageProps> = ({
                 }}
             />
 
-            {/* dark vignette */}
             <div
-                className="
-                    pointer-events-none
-                    absolute inset-0
-                    bg-[radial-gradient(circle,transparent_20%,rgba(0,0,0,.8)_100%)]
-                "
+                className="pointer-events-none absolute inset-0
+                bg-[radial-gradient(circle,transparent_20%,rgba(0,0,0,.8)_100%)]"
             />
 
-            {/* ember atmosphere */}
             <div
-                className="
-                    pointer-events-none
-                    absolute inset-0
-                    bg-[radial-gradient(circle_at_70%_60%,rgba(180,60,10,.15),transparent_30%)]
-                "
+                className="pointer-events-none absolute inset-0
+                bg-[radial-gradient(circle_at_70%_60%,rgba(180,60,10,.15),transparent_30%)]"
             />
 
-            {/* chapter number */}
-            <div className="absolute bottom-[5vh] left-[4vw] text-[10px] tracking-[0.35em] text-stone-400">
+            <div
+                className="absolute bottom-[5vh] left-[4vw] text-[10px] 
+                    tracking-[0.35em] text-stone-400"
+            >
                 0{index + 1} / DRAGON CHRONICLES
             </div>
         </div>
@@ -130,6 +125,7 @@ const ParallaxImage: React.FC<ParallaxImageProps> = ({
 
 const ScrambleScroll: React.FC = () => {
     const textRef = useRef<HTMLParagraphElement | null>(null);
+
     const currentIndex = useRef(0);
 
     const scramble = (newIndex: number) => {
@@ -163,43 +159,34 @@ const ScrambleScroll: React.FC = () => {
 
     return (
         <section className="relative w-full bg-[#0b0a09]">
-            {/* INTRO GAP */}
             <div className="h-40 w-full bg-[#0b0a09]" />
 
             <div className="relative w-full">
-                {/* STICKY TITLE */}
                 <div className="pointer-events-none absolute inset-0 z-20">
                     <div
                         className="
-                            sticky top-0
-                            flex h-screen items-center
-                            px-[5vw]
-                            md:px-[4vw]
-                        "
+                        sticky top-0
+                        flex h-screen items-center
+                        px-[5vw]
+
+                        md:px-[4vw]
+                    "
                     >
                         <div>
                             <div
-                                className="
-                                    mb-4
-                                    text-[8px]
-                                    tracking-[0.4em]
-                                    text-orange-700
-                                    md:text-[10px]
-                                "
+                                className="mb-4 text-[8px] tracking-[0.4em] 
+                                    text-orange-700 md:text-[10px]"
                             >
-                                CHRONICLE
+                                CHRONICLES
                             </div>
 
                             <p
                                 ref={textRef}
-                                className="
-                                    max-w-[90vw]
-                                    text-[11vw]
-                                    leading-[0.9]
-                                    tracking-[-0.045em]
-                                    text-[#e8e1d5]
-                                    md:max-w-[80vw]
+                                className="max-w-[90vw] text-[11vw] leading-[0.9]
+                                    tracking-[-0.04em] text-[#e8e1d5]
+
                                     md:text-[6vw]
+                                    md:max-w-[90vw]
                                 "
                             >
                                 {TEXTS[0]}
@@ -208,16 +195,17 @@ const ScrambleScroll: React.FC = () => {
                     </div>
                 </div>
 
-                {/* IMAGES */}
-                {IMAGES.map((src, index) => (
-                    <ParallaxImage
-                        key={src}
-                        src={src}
-                        index={index}
-                        nextText={nextText}
-                        prevText={prevText}
-                    />
-                ))}
+                {IMAGES.map((src, index) => {
+                    return (
+                        <ParallaxImage
+                            key={src}
+                            src={src}
+                            index={index}
+                            nextText={nextText}
+                            prevText={prevText}
+                        />
+                    );
+                })}
             </div>
         </section>
     );

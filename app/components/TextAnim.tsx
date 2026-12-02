@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -27,6 +28,12 @@ const TextAnim = ({ children, useScrollTrigger = false }: Props) => {
                 charsClass: "char",
             });
 
+            split.chars.forEach((char) => {
+                gsap.set(char, {
+                    opacity: 0,
+                });
+            });
+
             const play = () => {
                 split.chars.forEach((char, i) => {
                     const tl = gsap.timeline({
@@ -48,12 +55,12 @@ const TextAnim = ({ children, useScrollTrigger = false }: Props) => {
                             rotateX: 0,
                             color: EMBER,
                             filter: "blur(0px)",
+
                             duration: gsap.utils.random(0.16, 0.32),
                             ease: "power2.out",
                         },
                     )
 
-                        // forged-metal flash
                         .to(char, {
                             color: "#f3c27a",
                             duration: 0.12,
@@ -66,7 +73,6 @@ const TextAnim = ({ children, useScrollTrigger = false }: Props) => {
                             ease: "power3.out",
                         });
 
-                    // occasional ember flicker
                     if (Math.random() > 0.55) {
                         tl.to(char, {
                             color: EMBER,
@@ -86,6 +92,7 @@ const TextAnim = ({ children, useScrollTrigger = false }: Props) => {
                     trigger: textRef.current,
                     start: "top 80%",
                     once: true,
+
                     onEnter: play,
                 });
             } else {

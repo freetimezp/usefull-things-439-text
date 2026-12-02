@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ReactLenis, LenisRef } from "lenis/react";
 
-import "lenis/dist/lenis.css";
+import { ReactLenis, LenisRef } from "lenis/react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,6 +18,7 @@ const LenisScroll: React.FC = () => {
         };
 
         gsap.ticker.add(update);
+
         ScrollTrigger.refresh();
 
         return () => {

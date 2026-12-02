@@ -1,37 +1,30 @@
 import Image from "next/image";
+
 import TextAnim from "./TextAnim";
 
+//for deploy
 const isProd = process.env.NODE_ENV === "production";
-const prefix = isProd ? "/usefull-things-439-text" : "";
+const prefix = isProd ? "/usefull-things-439-text" : ""; // your project name
 
 const About = () => {
     return (
         <section
-            className="
-                relative w-full overflow-hidden
-                bg-[#0b0a09]
-                px-[5vw]
-                py-[15vh]
-                md:py-[14vh]
-            "
-        >
-            {/* =========================================
-                ATMOSPHERE
-            ========================================= */}
+            className="relative w-full overflow-hidden
+            bg-[#0b0a09]
+            px-[5vw] py-[15vh]
 
+            md:py-[14vh]
+        "
+        >
             <div
-                className="
-                    pointer-events-none
-                    absolute
-                    left-1/2
-                    top-[30%]
+                className="pointer-events-none absolute
+                    left-1/2 top-[30%]
                     -translate-x-1/2
 
-                    w-screen
-                    h-[100vw]
+                    w-screen h-[100vw]
 
                     rounded-full
-                    bg-orange-900/10
+                    bg-orange-900/10 
                     blur-[100px]
 
                     md:w-[60vw]
@@ -43,37 +36,18 @@ const About = () => {
                 "
             />
 
-            {/* =========================================
-                CONTENT CONTAINER
-            ========================================= */}
-
-            <div
-                className="
-                    relative
-                    z-10
-                    mx-auto
-                    w-full
-                    max-w-400
-                "
-            >
-                {/* =========================================
-                    INTRO
-                ========================================= */}
-
+            <div className="relative z-10 mx-auto w-full max-w-400">
                 <div className="mx-auto max-w-275">
                     <TextAnim useScrollTrigger>
                         <h2
-                            className="
-                                text-center
-                                text-[12vw]
-                                leading-[0.9]
-                                tracking-[-0.045em]
-                                text-[#e8e1d5]
+                            className="text-center text-[12vw]
+                        leading-[0.9] tracking-[-0.045em]
+                        text-[#e8e1d5]
 
-                                md:text-[7vw]
-                                lg:text-[6vw]
-                                xl:text-[5vw]
-                            "
+                        md:text-[7vw]
+                        lg:text-[6vw]
+                        xl:text-[5vw]
+                        "
                         >
                             WE DO NOT
                             <br />
@@ -88,18 +62,8 @@ const About = () => {
                     </TextAnim>
                 </div>
 
-                {/* =========================================
-                    RELICS AREA
-                ========================================= */}
-
                 <div
-                    className="
-                        mt-[15vh]
-
-                        flex
-                        flex-col
-                        items-center
-
+                    className="mt-[15vh] flex flex-col items-center
                         md:mt-[18vh]
 
                         lg:grid
@@ -110,17 +74,10 @@ const About = () => {
                         xl:grid-cols-[1fr_minmax(320px,460px)_1fr]
                     "
                 >
-                    {/* =====================================
-                        LEFT RELIC
-                    ===================================== */}
-
                     <div
                         className="
-                            relative
-
-                            h-[90vw]
-                            w-[75vw]
-
+                            relative h-[90vw] w-[75vw]
+                            
                             md:h-[65vw]
                             md:w-[55vw]
 
@@ -132,17 +89,15 @@ const About = () => {
                     >
                         <Image
                             src={prefix + "/images/1.png"}
-                            alt="Stone dragon relic"
+                            alt="dragon"
                             fill
                             sizes="
                                 (max-width: 768px) 75vw,
                                 (max-width: 1024px) 55vw,
                                 40vw
                             "
-                            className="
-                                object-contain
-
-                                drop-shadow-[0_25px_40px_rgba(0,0,0,0.9)]
+                            className="object-contain
+                                drop-shadow-[0_25px_40px_rgba(0,0,0,.9)]
 
                                 lg:scale-[1.08]
                                 xl:scale-[1.12]
@@ -150,13 +105,8 @@ const About = () => {
                         />
 
                         <div
-                            className="
-                                absolute
-                                bottom-[2%]
-                                left-0
-
-                                text-[8px]
-                                tracking-[0.35em]
+                            className="absolute bottom-[2%] left-0
+                                text-[8px] tracking-[0.35em]
                                 text-stone-600
 
                                 lg:text-[9px]
@@ -166,19 +116,9 @@ const About = () => {
                         </div>
                     </div>
 
-                    {/* =====================================
-                        CENTER TEXT
-                    ===================================== */}
-
                     <div
                         className="
-                            relative
-
-                            mt-[8vh]
-                            mb-[8vh]
-
-                            w-full
-
+                            relative mt-[8vh] mb-[8vh] w-full
                             lg:mt-0
                             lg:mb-0
                             lg:w-auto
@@ -186,26 +126,21 @@ const About = () => {
                     >
                         <TextAnim useScrollTrigger>
                             <p
-                                className="
-                                    mx-auto
-                                    max-w-[90vw]
+                                className="mx-auto max-w-[90vw]
+                                text-center text-[5vw]
+                                leading-[1.45]
 
-                                    text-center
+                                text-stone-400
 
-                                    text-[5vw]
-                                    leading-[1.45]
+                                md:max-w-[60vw]
+                                md:text-[2.2vw]
 
-                                    text-stone-400
+                                lg:max-w-90
+                                lg:text-[1.15vw]
+                                lg:leading-[1.6]
 
-                                    md:max-w-[60vw]
-                                    md:text-[2.2vw]
-
-                                    lg:max-w-90
-                                    lg:text-[1.15vw]
-                                    lg:leading-[1.6]
-
-                                    xl:max-w-97.5
-                                    xl:text-[17px]
+                                xl:max-w-97.5 
+                                xl:text-[17px]
                                 "
                             >
                                 Stone remembers everything.
@@ -221,35 +156,21 @@ const About = () => {
                             </p>
                         </TextAnim>
 
-                        {/* center marker */}
-
                         <div
                             className="
-                                mt-[4vh]
-
-                                text-center
-                                text-[8px]
-                                tracking-[0.35em]
-                                text-stone-700
-
-                                lg:mt-[5vh]
-                            "
+                            mt-[4vh] text-center text-[8px]
+                            tracking-[0.35em] text-stone-700
+                            
+                            lg:mt-[5vh]"
                         >
                             THE FORGE / 002
                         </div>
                     </div>
 
-                    {/* =====================================
-                        RIGHT RELIC
-                    ===================================== */}
-
                     <div
                         className="
-                            relative
-
-                            h-[90vw]
-                            w-[75vw]
-
+                            relative h-[90vw] w-[75vw]
+                            
                             md:h-[65vw]
                             md:w-[55vw]
 
@@ -261,7 +182,7 @@ const About = () => {
                     >
                         <Image
                             src={prefix + "/images/2.png"}
-                            alt="Metal dragon relic"
+                            alt="dragon"
                             fill
                             sizes="
                                 (max-width: 768px) 75vw,
@@ -270,8 +191,7 @@ const About = () => {
                             "
                             className="
                                 object-contain
-
-                                drop-shadow-[0_25px_40px_rgba(0,0,0,0.9)]
+                                drop-shadow-[0_25px_40px_rgba(0,0,0,.9)]
 
                                 lg:scale-[1.08]
                                 xl:scale-[1.12]
@@ -280,12 +200,9 @@ const About = () => {
 
                         <div
                             className="
-                                absolute
-                                bottom-[2%]
+                                absolute bottom-[2%] 
                                 right-0
-
-                                text-[8px]
-                                tracking-[0.35em]
+                                text-[8px] tracking-[0.35em]
                                 text-stone-600
 
                                 lg:text-[9px]
@@ -296,29 +213,18 @@ const About = () => {
                     </div>
                 </div>
 
-                {/* =========================================
-                    BOTTOM STATEMENT
-                ========================================= */}
-
                 <div
                     className="
-                        mt-[15vh]
+                    mt-[15vh] border-t border-stone-800/40
+                    pt-[3vh]
 
-                        border-t
-                        border-stone-800/40
+                    flex items-center justify-between
 
-                        pt-[3vh]
+                    text-[8px] tracking-[0.3em] text-stone-600
 
-                        flex
-                        items-center
-                        justify-between
-
-                        text-[8px]
-                        tracking-[0.3em]
-                        text-stone-600
-
-                        md:mt-[18vh]
-                        md:text-[9px]
+                    md:mt-[18vh]
+                    md:text-[9px]
+                    
                     "
                 >
                     <span>ANCIENT MATERIALS</span>

@@ -4,6 +4,7 @@ html,
 body {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 
     background: #0b0a09;
 }
@@ -24,7 +25,6 @@ body {
     backface-visibility: hidden;
 }
 
-/* mobile performance */
 @media (max-width: 767px) {
     .char {
         will-change: transform, opacity;

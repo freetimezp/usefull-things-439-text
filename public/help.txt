@@ -1,0 +1,78 @@
+ WE DO NOT
+                            <br />
+                            BUILD
+                            <br />
+                            WEBSITES.
+                            <br />
+                            WE FORGE
+                            <br />
+                            WORLDS.
+
+
+
+
+
+
+
+ Stone remembers everything.
+                                <br />
+                                Metal remembers the fire.
+                                <br />
+                                A dragon remembers the story.
+                                <br />
+                                <br />
+                                We combine design, motion and technology to
+                                create digital experiences that feel carved
+                                rather than assembled.
+
+
+
+ <span>ANCIENT MATERIALS</span>
+
+                    <span>DESIGN / MOTION / CODE</span>
+
+                    <span>004</span>
+
+
+
+
+const TEXTS = [
+    "THE DRAGON AWAKENS",
+    "THE STONE REMEMBERS",
+    "THE FORGE BURNS",
+    "THE BEAST ASCENDS",
+];
+
+const IMAGES = [
+    "/images/img1.png",
+    "/images/img2.png",
+    "/images/img3.png",
+    "/images/img4.png",
+];
+
+
+const scrambleChars = "ᚦ ᚱ ᚲ ᛉ ᛟ ᛏ ᚠ ᚢ ᚨ ᚷ ᚺ ᛃ ᛇ ᛒ ᛖ ᛗ ᛞ ◇ ◆ △ ◬ ◈";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
